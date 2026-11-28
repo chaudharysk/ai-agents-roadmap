@@ -48,19 +48,18 @@
     return `
       <details class="module-card section-anchor" id="${escape(module.id)}" data-module="${escape(module.id)}">
         <summary class="module-summary">
-          <span class="module-number" aria-hidden="true">${escape(module.number)}</span>
+          <span class="chevron" aria-hidden="true"></span>
           <span class="module-info">
-            <span class="module-kicker"><span>${escape(module.dates)}</span><span class="kicker-sep">·</span><span>${Number(module.hours)} hours</span><span class="kicker-sep">·</span><span>${escape(module.category)}</span></span>
-            <span class="module-name">${escape(module.name)}</span>
+            <span class="module-name" role="heading" aria-level="3">${Number(module.number)}. ${escape(module.name)}</span>
+            <span class="module-kicker">${escape(module.dates)} · ${Number(module.hours)} hours</span>
             <span class="module-abstract">${escape(module.summary)}</span>
           </span>
           <span class="module-progress"><span class="module-progress-label"><span data-status>Progress</span><strong data-count>${initialCount}/${module.topics.length}</strong></span><span class="progress-track" aria-hidden="true"><span class="progress-fill" data-bar></span></span></span>
-          <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="module-body">
           <div class="module-columns">
             <section class="topics-column" aria-label="${escape(module.name)} study checklist">
-              <div class="module-column-head"><h4>What to master</h4><span class="column-meta">${module.topics.length} checkpoints</span></div>
+              <div class="module-column-head"><h4>What to study</h4><span class="column-meta">${module.topics.length} topics</span></div>
               <div class="topic-list">
                 ${module.topics.map(topic => `
                   <label class="topic-row${state.done.has(topic.id) ? ' checked' : ''}">
@@ -69,26 +68,28 @@
                   </label>`).join('')}
               </div>
             </section>
-            <section class="resources-column" aria-label="${escape(module.name)} curated reading">
-              <div class="module-column-head"><h4>Curated reading</h4><span class="column-meta">${module.resources.length} selected</span></div>
+            <section class="resources-column" aria-label="${escape(module.name)} resources">
+              <div class="module-column-head"><h4>Resources</h4><span class="column-meta">${module.resources.length} readings</span></div>
               <div class="resource-list">${module.resources.map(createResource).join('')}</div>
             </section>
           </div>
           <div class="build-gate">
-            <span class="build-icon" aria-hidden="true">▦</span>
-            <div><span class="build-label">BUILD THIS</span><h4>${escape(module.build.title)}</h4><p>${escape(module.build.description)}</p><p class="pass"><strong>Finish line:</strong> ${escape(module.build.pass)}</p></div>
+            <h4>Practice exercise</h4>
+            <p><strong>${escape(module.build.title)}</strong></p>
+            <p>${escape(module.build.description)}</p>
+            <p class="pass"><strong>Completion criteria:</strong> ${escape(module.build.pass)}</p>
           </div>
         </div>
       </details>`;
   }
 
   function createNav(module) {
-    return `<a class="module-link" href="#${escape(module.id)}" data-nav="${escape(module.id)}"><span class="nav-idx" aria-hidden="true">${escape(module.number)}</span><span>${escape(module.short)}</span><span class="nav-check" aria-hidden="true"></span></a>`;
+    return `<a class="module-link" href="#${escape(module.id)}" data-nav="${escape(module.id)}"><span class="nav-idx" aria-hidden="true">${Number(module.number)}.</span><span>${escape(module.short)}</span><span class="nav-check" aria-hidden="true"></span></a>`;
   }
   byId('module-list').innerHTML = modules.map(createModule).join('');
   byId('module-nav').innerHTML = modules.map(createNav).join('');
-  byId('cuts-list').innerHTML = data.cuts.map(cut => `<article class="cut-row"><span class="cut-label ${escape(cut.label.toLowerCase())}">${escape(cut.label)}</span><h3>${escape(cut.title)}</h3><div><p>${escape(cut.note)}</p>${cut.link ? `<a href="${external(cut.link)}" target="_blank" rel="noopener noreferrer">${escape(cut.linkLabel)}</a>` : ''}</div></article>`).join('');
-  byId('signals-grid').innerHTML = data.signals.map(signal => `<article class="signal-card"><div class="signal-meta"><span>${escape(signal.kicker)}</span><time>${escape(signal.date)}</time></div><h3>${escape(signal.title)}</h3>${signal.metric ? `<div class="signal-metric">${escape(signal.metric)}</div>` : ''}<p>${escape(signal.description)}</p><div class="signal-links"><a href="${external(signal.link)}" target="_blank" rel="noopener noreferrer">${escape(signal.linkLabel)}</a>${signal.extraLink ? `<a href="${external(signal.extraLink)}" target="_blank" rel="noopener noreferrer">${escape(signal.extraLabel)}</a>` : ''}</div></article>`).join('');
+  byId('cuts-list').innerHTML = data.cuts.map(cut => `<article class="cut-row"><h3>${escape(cut.title)}</h3><div class="cut-label">${escape(cut.label)}</div><p>${escape(cut.note)}</p>${cut.link ? `<a href="${external(cut.link)}" target="_blank" rel="noopener noreferrer">${escape(cut.linkLabel)}</a>` : ''}</article>`).join('');
+  byId('signals-grid').innerHTML = data.signals.map(signal => `<article class="signal-card"><h3>${escape(signal.title)}</h3><div class="signal-meta"><time>${escape(signal.date)}</time></div>${signal.metric ? `<p><strong>Average pass rate:</strong> ${escape(signal.metric)}</p>` : ''}<p>${escape(signal.description)}</p><div class="signal-links"><a href="${external(signal.link)}" target="_blank" rel="noopener noreferrer">${escape(signal.linkLabel)}</a>${signal.extraLink ? `<a href="${external(signal.extraLink)}" target="_blank" rel="noopener noreferrer">${escape(signal.extraLabel)}</a>` : ''}</div></article>`).join('');
 
   const cards = new Map(modules.map(module => [module.id, byId(module.id)]));
   const navigation = new Map(modules.map(module => [module.id, document.querySelector(`[data-nav="${module.id}"]`)]));
@@ -100,10 +101,10 @@
   function updateProgress() {
     const completed = state.done.size;
     const percent = total ? Math.round(completed * 100 / total) : 0;
-    byId('main-completed').textContent = `${completed} of ${total} checkpoints`;
+    byId('main-completed').textContent = `${completed} of ${total} checkpoints completed`;
     byId('main-percent').textContent = `${percent}%`;
     byId('sidebar-percent').textContent = `${percent}%`;
-    byId('sidebar-count').textContent = `${completed} of ${total} checkpoints finished`;
+    byId('sidebar-count').textContent = `${completed} of ${total} checkpoints completed`;
     for (const id of ['main-bar', 'sidebar-bar']) {
       const bar = byId(id);
       bar.style.width = `${percent}%`;
@@ -112,7 +113,7 @@
     }
     const next = firstIncomplete();
     byId('next-focus').textContent = next ? `Next: ${next.name}` : 'All checkpoints complete';
-    byId('start-button').textContent = !next ? 'Review your capstone' : completed ? 'Resume the roadmap' : 'Start the roadmap';
+    byId('start-button').textContent = !next ? 'Review project' : completed ? 'Continue studying' : 'Start studying';
     for (const module of modules) {
       const count = moduleDoneCount(module);
       const complete = count === module.topics.length;
@@ -154,6 +155,9 @@
     }
     byId('empty-state').hidden = visible !== 0;
     byId('filter-status').textContent = `${visible} of ${modules.length} modules shown`;
+    const searchStatus = byId('sidebar-search-status');
+    searchStatus.hidden = terms.length === 0;
+    searchStatus.textContent = visible === 1 ? '1 matching module. Press Enter to view.' : `${visible} matching modules. Press Enter to view.`;
     updateExpandLabel();
   }
 
@@ -165,9 +169,17 @@
   }
 
   const navLinks = [...document.querySelectorAll('.side-nav a')];
+  const outlineLinks = [...document.querySelectorAll('.page-toc a')];
   function setActive(id) {
     for (const link of navLinks) {
       const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    const topId = cards.has(id) ? 'curriculum' : id;
+    for (const link of outlineLinks) {
+      const active = link.getAttribute('href') === `#${topId}`;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -179,6 +191,18 @@
     byId('menu-toggle').setAttribute('aria-expanded', 'false');
     byId('menu-toggle').setAttribute('aria-label', 'Open navigation');
     byId('nav-overlay').hidden = true;
+  }
+
+  function openMenu() {
+    document.body.classList.add('nav-open');
+    byId('menu-toggle').setAttribute('aria-expanded', 'true');
+    byId('menu-toggle').setAttribute('aria-label', 'Close navigation');
+    byId('nav-overlay').hidden = false;
+  }
+
+  function focusSearch() {
+    if (window.matchMedia('(max-width: 760px)').matches) openMenu();
+    search.focus();
   }
 
   function navigate(id, { updateHash = true, moveFocus = false } = {}) {
@@ -221,6 +245,12 @@
     state.query = search.value;
     applyFilters({ openMatches: true });
   });
+  byId('module-search-form').addEventListener('submit', event => {
+    event.preventDefault();
+    applyFilters({ openMatches: true });
+    navigate('curriculum');
+  });
+  byId('focus-search').addEventListener('click', focusSearch);
   for (const filter of filters) filter.addEventListener('click', () => {
     state.filter = filter.dataset.filter;
     applyFilters();
@@ -252,7 +282,7 @@
   function setTheme(theme) {
     const dark = theme === 'dark';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    byId('theme-label').textContent = dark ? 'Light' : 'Dark';
+    byId('theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
     byId('theme-toggle').setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     writeStorage(themeKey, dark ? 'dark' : 'light');
   }
@@ -261,10 +291,7 @@
 
   byId('menu-toggle').addEventListener('click', () => {
     if (document.body.classList.contains('nav-open')) { closeMenu(); return; }
-    document.body.classList.add('nav-open');
-    byId('menu-toggle').setAttribute('aria-expanded', 'true');
-    byId('menu-toggle').setAttribute('aria-label', 'Close navigation');
-    byId('nav-overlay').hidden = false;
+    openMenu();
   });
   byId('nav-overlay').addEventListener('click', closeMenu);
   window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
@@ -302,8 +329,7 @@
     const typing = event.target.matches?.('input, textarea, select, [contenteditable]');
     if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
-      navigate('curriculum', { updateHash: false });
-      search.focus();
+      focusSearch();
     }
     if (event.key === 'Escape') {
       if (document.body.classList.contains('nav-open')) closeMenu();
@@ -320,7 +346,7 @@
       const candidates = sectionIds.map(id => byId(id)).filter(element => element && !element.hidden);
       let active = 'overview';
       for (const element of candidates) {
-        if (element.getBoundingClientRect().top <= 136) active = element.id;
+        if (element.getBoundingClientRect().top <= 100) active = element.id;
       }
       setActive(active);
       ticking = false;
@@ -341,7 +367,7 @@
   });
 
   byId('module-total').textContent = modules.length;
-  byId('hours-total').innerHTML = `${modules.reduce((sum, module) => sum + module.hours, 0)}<span>h</span>`;
+  byId('hours-total').textContent = modules.reduce((sum, module) => sum + module.hours, 0);
   const initialModule = firstIncomplete() || modules[0];
   cards.get(initialModule.id).open = true;
   updateProgress();

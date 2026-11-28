@@ -1,8 +1,10 @@
-# Agent Fieldguide
+# AI Agents Roadmap
 
-**A focused December 2026 roadmap for learning AI agent engineering.**
+December 2026 study plan for AI agent engineering.
 
-This is a deliberately selective learning guide for people who already understand basic Python and machine learning. Instead of collecting frameworks or finishing whole courses, study the relevant sections of current official resources, build a working project, and measure its results.
+[Read the roadmap](https://chaudharysk.github.io/ai-agents-roadmap/)
+
+This guide assumes basic Python and machine-learning knowledge. It lists the relevant sections of selected resources and includes practical exercises and evaluation criteria.
 
 ## Study path
 
@@ -14,12 +16,12 @@ This is a deliberately selective learning guide for people who already understan
 | Dec 15–19 | Context, retrieval and memory | 12 |
 | Dec 20–24 | Orchestration and agent harnesses | 12 |
 | Dec 25–28 | Evaluation, safety and reliability | 10 |
-| Dec 29–31 | Ship the portfolio project | 8 |
+| Dec 29–31 | Portfolio project | 8 |
 | **Total** | **34 learning checkpoints** | **76** |
 
 The site includes exact reading sections, intentional omissions, a build exercise and completion criteria for every module. Learning progress is stored only in the reader's browser. It does not require an account, analytics, or an API key.
 
-## Modern reference points
+## Main resources
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)

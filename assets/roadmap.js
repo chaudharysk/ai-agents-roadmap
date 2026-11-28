@@ -7,9 +7,9 @@ window.ROADMAP_DATA = {
   updated: '28 November 2026',
   modules: [
     {
-      id: 'foundations', number: '01', name: 'Foundations & tool calling', short: 'Agent fundamentals',
+      id: 'foundations', number: '01', name: 'Foundations and tool calling', short: 'Foundations and tools',
       dates: 'Dec 1–5', hours: 12, category: 'Build from scratch',
-      summary: 'Understand the mechanics before adding a framework. Implement one bounded agent loop with typed tools.',
+      summary: 'Learn agent loops, tool schemas, validation and model API calls.',
       topics: [
         { id: 'f1', title: 'Agent vs workflow vs chat completion', detail: 'Know when a conventional function or a fixed workflow is sufficient, and when the model needs to decide the next action.' },
         { id: 'f2', title: 'The observation loop', detail: 'Explain model → tool request → validated execution → actual result → next decision. Stop on a final response or a fixed step limit.' },
@@ -26,9 +26,9 @@ window.ROADMAP_DATA = {
       build: { title: 'A tiny data-analysis agent without an agent framework', description: 'Give it two typed tools over a public, local CSV: a dataset summary and an aggregate-statistics function. Ask a question that requires a tool, then validate the final report with Pydantic.', pass: 'The agent uses genuine tool results, rejects invalid arguments, stops within a fixed budget, and returns the right numbers for at least five known-answer questions.' }
     },
     {
-      id: 'skills', number: '02', name: 'Agent Skills engineering', short: 'Skills & procedural knowledge',
+      id: 'skills', number: '02', name: 'Agent Skills', short: 'Agent Skills',
       dates: 'Dec 6–10', hours: 12, category: 'Modern core',
-      summary: 'Package real expertise into small, portable, on-demand instructions and evaluate whether those skills actually help.',
+      summary: 'Create, load and evaluate reusable skills using SKILL.md.',
       topics: [
         { id: 's1', title: 'The open Agent Skills format', detail: 'Write a correctly named skill directory and SKILL.md with YAML name and description. Understand optional references, scripts and assets.' },
         { id: 's2', title: 'Progressive disclosure', detail: 'Catalog metadata first; load the full instruction file only for a relevant task, and supporting files only as needed.' },
@@ -45,9 +45,9 @@ window.ROADMAP_DATA = {
       build: { title: 'A two-skill specialist', description: 'Author dataset-profile and paper-review skills. Keep their supporting materials scoped, then teach your existing data agent to choose the matching skill from its catalog.', pass: 'Both skills validate, the correct skill is selected on relevant tasks, neither activates on unrelated tasks, and the agent can produce a reproducible report without loading both unnecessarily.' }
     },
     {
-      id: 'mcp', number: '03', name: 'Model Context Protocol (MCP)', short: 'MCP & external tools',
+      id: 'mcp', number: '03', name: 'Model Context Protocol (MCP)', short: 'MCP',
       dates: 'Dec 11–14', hours: 10, category: 'Interoperability',
-      summary: 'Separate tool providers from the agent application. Learn the current protocol using a small read-only Python integration.',
+      summary: 'Connect an agent to tools and data using a small read-only Python integration.',
       topics: [
         { id: 'm1', title: 'Host, client, server and capabilities', detail: 'Explain discovery and why a standardized connector is different from a hard-coded function. Distinguish tools, resources and prompt templates.' },
         { id: 'm2', title: 'Current MCP Python SDK', detail: 'Use the current SDK and learn the July 2026 revision at a conceptual level; expose two typed read-only tools.' },
@@ -62,9 +62,9 @@ window.ROADMAP_DATA = {
       build: { title: 'A read-only research-data MCP server', description: 'Serve a few synthetic records or public CSV summaries via two narrowly scoped tools. Connect your own test client, then let the agent use the catalog instead of direct function imports.', pass: 'Discovery and tool execution work, the schemas are clear, malformed input is rejected, and tools cannot access data outside the sample dataset.' }
     },
     {
-      id: 'context', number: '04', name: 'Context, retrieval & memory', short: 'Context engineering',
+      id: 'context', number: '04', name: 'Context, retrieval and memory', short: 'Context and memory',
       dates: 'Dec 15–19', hours: 12, category: 'Intelligence infrastructure',
-      summary: 'Give the model the right evidence at the right time, without stuffing everything into prompts or treating memory as a single vector database.',
+      summary: 'Learn retrieval-augmented generation, context management and persistent memory.',
       topics: [
         { id: 'c1', title: 'Design the context budget', detail: 'Separate instructions, active skill, task state, retrieved evidence and tool outputs. Remove redundant material and preserve important constraints.' },
         { id: 'c2', title: 'Two-step RAG vs agentic RAG', detail: 'Compare fixed retrieval before generation with retrieval chosen by the agent. Use a tool only when the decision adds value.' },
@@ -80,9 +80,9 @@ window.ROADMAP_DATA = {
       build: { title: 'A cited paper assistant', description: 'Use a collection of public research PDFs or text files. Retrieve relevant excerpts with document IDs and pages, then apply your paper-review skill. Keep a compact project note and a separate retrieval index.', pass: 'A reader can verify every major factual claim against a retrieved source; missing evidence produces a clear limitation. The next session can resume from a recorded checkpoint or summary.' }
     },
     {
-      id: 'harness', number: '05', name: 'Orchestration & agent harnesses', short: 'LangGraph & durable execution',
+      id: 'harness', number: '05', name: 'Orchestration and agent harnesses', short: 'LangGraph and harnesses',
       dates: 'Dec 20–24', hours: 12, category: 'Systems engineering',
-      summary: 'Make execution inspectable and resumable. Learn one orchestration runtime and understand what managed harnesses abstract.',
+      summary: 'Build a stateful workflow with LangGraph and understand how agent harnesses manage execution.',
       topics: [
         { id: 'h1', title: 'State graphs with typed state', detail: 'Construct nodes, edges, and a shared state model; combine deterministic computations with selected LLM calls.' },
         { id: 'h2', title: 'Conditional routing and bounded loops', detail: 'Route by validated state, set retry/step budgets, stop when acceptance criteria are met, and avoid infinite loops.' },
@@ -99,9 +99,9 @@ window.ROADMAP_DATA = {
       build: { title: 'A resumable research workflow', description: 'Graph: select a skill, retrieve public evidence, analyze data, generate a draft, verify it, and pause for human review before any optional publish step.', pass: 'The workflow resumes after a simulated interruption, persists meaningful state, terminates on failures or limits, and does not perform a review-gated action without approval.' }
     },
     {
-      id: 'evaluation', number: '06', name: 'Evaluation, safety & reliability', short: 'Evals & reliability',
+      id: 'evaluation', number: '06', name: 'Evaluation, safety and reliability', short: 'Evaluation and reliability',
       dates: 'Dec 25–28', hours: 10, category: 'Engineering quality',
-      summary: 'Measure actual outcomes, not confidence or demo quality. Make regression tests and safe tool boundaries part of the system.',
+      summary: 'Test agent correctness, reliability, cost and tool permissions.',
       topics: [
         { id: 'e1', title: 'Tasks, trials, traces and outcomes', detail: 'Write a task with observable success criteria. Record the actual output and external state, not only the final message.' },
         { id: 'e2', title: 'Deterministic graders and human rubrics', detail: 'Use tests for known numeric answers, schema, evidence and state; use a clear human rubric for judgment. Validate any model-based grader.' },
@@ -119,9 +119,9 @@ window.ROADMAP_DATA = {
       build: { title: 'A small reproducible eval suite', description: 'Create 12–20 held-out sample tasks with clear success criteria. Run the same tasks three times per configuration where budget allows; compare tool-enabled agents with and without skills.', pass: 'The report records per-task outcomes, activation mistakes, pass rate, average latency and cost per success. Include at least one missing-data, invalid-argument and approval-required case.' }
     },
     {
-      id: 'capstone', number: '07', name: 'Ship the portfolio project', short: 'Capstone & deployment',
+      id: 'capstone', number: '07', name: 'Portfolio project', short: 'Portfolio project',
       dates: 'Dec 29–31', hours: 8, category: 'Portfolio milestone',
-      summary: 'Integrate the pieces into one demonstrable system, with clear documentation and a factual evaluation report.',
+      summary: 'Combine the modules into a documented agent project and evaluate its performance.',
       topics: [
         { id: 'p1', title: 'Integrate the analyst agent', detail: 'Use a small collection of public papers and datasets, reviewed skills, a read-only MCP tool, citations, and deterministic computations.' },
         { id: 'p2', title: 'Expose a simple application interface', detail: 'Use a CLI or one small FastAPI endpoint with a validated request and response. A reproducible local demo is sufficient; a hosted backend is optional.' },
@@ -136,17 +136,17 @@ window.ROADMAP_DATA = {
     }
   ],
   signals: [
-    { date: '22 Oct 2026', kicker: 'OPEN STANDARD', title: 'Agent Skills went vendor-neutral', description: 'Anthropic transferred the standard to the Agentic AI Foundation. For the builder, this makes portable SKILL.md packages a much better investment than one vendor’s private prompt format.', link: 'https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation', linkLabel: 'Read the announcement' },
-    { date: '14 Jun 2026', kicker: 'RESEARCH', title: 'Skills improved average pass rate', metric: '33.9% → 50.5%', description: 'The updated SkillsBench study tested 87 tasks and 18 model–harness configurations. This is a benchmark-specific gain of 16.6 percentage points, not a guaranteed benefit; realistic retrieval studies and a November audit raise important limitations.', link: 'https://arxiv.org/abs/2602.12670', linkLabel: 'Read SkillsBench', extraLink: 'https://arxiv.org/abs/2611.33943', extraLabel: 'Read the Nov 25 audit' },
-    { date: '10 Sep 2026', kicker: 'INFRASTRUCTURE', title: 'Managed harnesses are becoming a platform', description: 'OpenAI launched the Agents API with a hosted Codex harness; Anthropic and Google had also introduced managed agents earlier in 2026. Learn state, retrieval, recovery and permissions even when infrastructure is managed.', link: 'https://openai.com/index/introducing-the-agents-api/', linkLabel: 'Read the release' },
-    { date: '28 Jan 2026', kicker: 'ARCHITECTURE', title: 'More agents does not mean better', description: 'Google Research’s 180-configuration study found gains on parallelizable tasks but losses on its sequential planning tasks. Start simple and benchmark agent coordination rather than assuming it helps.', link: 'https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/', linkLabel: 'Read the study' }
+    { date: '22 Oct 2026', kicker: 'OPEN STANDARD', title: 'Agent Skills standard', description: 'Anthropic donated the standard to the Agentic AI Foundation under the Linux Foundation. The SKILL.md format is intended for reuse across compatible agent applications.', link: 'https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation', linkLabel: 'Read the announcement' },
+    { date: '14 Jun 2026', kicker: 'RESEARCH', title: 'SkillsBench', metric: '33.9% to 50.5%', description: 'The updated SkillsBench study tested 87 tasks and 18 model–harness configurations. The average gain of 16.6 percentage points is specific to the benchmark; realistic retrieval studies and a November audit raise important limitations.', link: 'https://arxiv.org/abs/2602.12670', linkLabel: 'Read SkillsBench', extraLink: 'https://arxiv.org/abs/2611.33943', extraLabel: 'Read the Nov 25 audit' },
+    { date: '10 Sep 2026', kicker: 'INFRASTRUCTURE', title: 'Managed agent runtimes', description: 'OpenAI launched the Agents API with a managed Codex harness. Anthropic and Google introduced managed agents earlier in 2026. State, retrieval, recovery and permissions remain important concepts.', link: 'https://openai.com/index/introducing-the-agents-api/', linkLabel: 'Read the release' },
+    { date: '28 Jan 2026', kicker: 'ARCHITECTURE', title: 'Multi-agent system evaluation', description: 'Google Research’s 180-configuration study found gains on parallelizable tasks but losses on its sequential planning tasks. Test whether coordination improves performance before adding more agents.', link: 'https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/', linkLabel: 'Read the study' }
   ],
   cuts: [
     { label: 'Retired', title: 'OpenAI Assistants API', note: 'Officially shut down on 26 August 2026. Use the current Responses API for new integrations.', link: 'https://developers.openai.com/api/docs/assistants/migration', linkLabel: 'Migration notice' },
-    { label: 'Retiring', title: 'OpenAI visual Agent Builder', note: 'Scheduled to shut down on 30 November 2026. Learn code-first agents, not this visual builder.', link: 'https://developers.openai.com/api/docs/deprecations', linkLabel: 'Deprecation schedule' },
-    { label: 'Defer', title: 'Every framework at once', note: 'Learn the raw tool loop and LangGraph. Do not complete entire CrewAI, LlamaIndex, smolagents, Google ADK and vendor SDK courses just to collect frameworks.' },
-    { label: 'Defer', title: 'Multi-agent swarms and elaborate planners', note: 'Use one agent plus skills first. Add coordination only for independent tasks or a separately justified verifier.' },
-    { label: 'Defer', title: 'Training large models or advanced RL', note: 'The core project needs reliable inference and evaluations. Training, agentic RL and OpenEnv are a later research specialization.' },
-    { label: 'Defer', title: 'Enterprise-scale infrastructure', note: 'A local dataset, SQLite, one API provider and reproducible tests are sufficient. Add vector database fleets, Kubernetes, A2A or browser automation only when a real requirement justifies them.' }
+    { label: 'Scheduled retirement', title: 'OpenAI visual Agent Builder', note: 'Scheduled to shut down on 30 November 2026. Use a current API and code-first framework.', link: 'https://developers.openai.com/api/docs/deprecations', linkLabel: 'Deprecation schedule' },
+    { label: 'Study later', title: 'Additional agent frameworks', note: 'Learn the direct tool loop and LangGraph first. Study CrewAI, LlamaIndex, smolagents, Google ADK or other agent SDKs when needed.' },
+    { label: 'Study later', title: 'Complex multi-agent designs', note: 'Begin with one agent and skills. Add coordination only for independent tasks or a separately justified verifier.' },
+    { label: 'Study later', title: 'Training large models or advanced RL', note: 'The core project needs inference and evaluation. Training, agentic RL and OpenEnv are later research topics.' },
+    { label: 'Study later', title: 'Enterprise infrastructure', note: 'A local dataset, SQLite, one API provider and reproducible tests are sufficient. Study distributed databases, Kubernetes, A2A or browser automation when needed.' }
   ]
 };

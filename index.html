@@ -3,137 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A curated December 2026 learning path for AI agent engineering. Study only the essential sections, build with Agent Skills and MCP, and measure your work.">
-  <meta name="theme-color" content="#15283c">
-  <title>Agent Fieldguide — AI Agent Engineering Roadmap</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/roadmap.js"></script>
-  <script defer src="assets/app.js"></script>
+  <meta name="description" content="A December 2026 study plan for AI agents, with selected resources, practice exercises and progress tracking.">
+  <meta name="theme-color" content="#f7f7f7">
+  <title>AI Agents Roadmap — December 2026</title>
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <script defer src="assets/roadmap.js?v=2"></script>
+  <script defer src="assets/app.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="mobile-bar">
-    <a class="mobile-brand" href="#overview" aria-label="Agent Fieldguide home">
-      <img src="assets/favicon.svg" width="32" height="32" alt="">
-      <span>Agent Fieldguide</span>
-    </a>
-    <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <a class="mobile-brand" href="#overview">AI Agents Roadmap</a>
   </header>
 
-  <aside id="sidebar" class="sidebar" aria-label="Study navigation">
-    <a class="brand" href="#overview">
-      <img src="assets/favicon.svg" width="43" height="43" alt="">
-      <div><strong>Agent Fieldguide</strong><span>ENGINEERING · 2026</span></div>
-    </a>
-    <div class="sidebar-edition"><span class="edition-line"></span> DECEMBER EDITION</div>
-    <nav class="side-nav" aria-label="Page sections">
-      <a class="nav-link active" href="#overview"><span class="nav-symbol">⌂</span> Overview</a>
-      <a class="nav-link" href="#curriculum"><span class="nav-symbol">≡</span> Study path</a>
-      <div class="nav-group-label">CORE MODULES</div>
+  <aside id="sidebar" class="sidebar" aria-label="Navigation">
+    <a class="brand" href="#overview">AI Agents Roadmap</a>
+    <div class="sidebar-subtitle">December 2026</div>
+    <form id="module-search-form" class="sidebar-search" role="search">
+      <label class="sr-only" for="module-search">Search topics and resources</label>
+      <div class="search-field">
+        <button type="submit" class="search-submit" aria-label="Search modules"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <input id="module-search" type="search" placeholder="Search" autocomplete="off" aria-label="Search topics and resources">
+      </div>
+      <p id="sidebar-search-status" class="sidebar-search-status" aria-live="polite" hidden></p>
+    </form>
+    <nav class="side-nav" aria-label="Study navigation">
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#curriculum">Study plan</a>
+      <div class="nav-group-label">Modules</div>
       <div id="module-nav" class="module-nav"></div>
-      <div class="nav-group-label second">REFERENCE</div>
-      <a class="nav-link" href="#skill-primer"><span class="nav-symbol">✳</span> Skills, explained</a>
-      <a class="nav-link" href="#portfolio"><span class="nav-symbol">▤</span> Capstone project</a>
-      <a class="nav-link" href="#focus"><span class="nav-symbol">⊘</span> What to skip</a>
-      <a class="nav-link" href="#signals"><span class="nav-symbol">◎</span> 2026 evidence</a>
+      <div class="nav-group-label">Reference</div>
+      <a class="nav-link" href="#skill-primer">Agent Skills overview</a>
+      <a class="nav-link" href="#portfolio">Capstone project</a>
+      <a class="nav-link" href="#focus">Topics to skip</a>
+      <a class="nav-link" href="#signals">2026 research and updates</a>
     </nav>
     <div class="sidebar-bottom">
       <div class="sidebar-progress">
-        <div class="sidebar-progress-label"><span>YOUR STUDY PROGRESS</span><strong id="sidebar-percent">0%</strong></div>
+        <div class="sidebar-progress-label"><strong>Study progress</strong><span id="sidebar-percent">0%</span></div>
         <div class="progress-track small" role="progressbar" aria-label="Study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="sidebar-bar" class="progress-fill"></div></div>
-        <span id="sidebar-count">0 checkpoints finished</span>
+        <p id="sidebar-count">0 of 34 checkpoints finished</p>
       </div>
-      <p><a href="https://github.com/chaudharysk/ai-agents-roadmap" target="_blank" rel="noopener noreferrer">View source on GitHub</a></p>
+      <div class="sidebar-tools">
+        <button class="text-button theme-button" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span id="theme-label">Dark mode</span></button>
+        <a href="https://github.com/chaudharysk/ai-agents-roadmap" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </aside>
+
   <button type="button" id="nav-overlay" class="nav-overlay" aria-label="Close navigation" hidden></button>
 
   <main id="main" class="main">
-    <div class="desktop-topbar">
-      <div class="breadcrumbs"><span>Learning path</span><span class="crumb-slash">/</span><strong>AI Agent Engineering</strong></div>
-      <div class="topbar-actions">
-        <span class="update-stamp"><span class="update-dot"></span> Verified Nov 28, 2026</span>
-        <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-visual" aria-hidden="true">◐</span><span id="theme-label">Dark</span></button>
-      </div>
-    </div>
+    <div class="page-layout">
+      <div class="content-shell">
+        <section id="overview" class="section-anchor overview">
+          <h1>AI Agents Roadmap</h1>
+          <p class="subtitle">December 2026</p>
+          <p class="page-date">Last reviewed: 28 November 2026</p>
+          <p>A structured study plan for learning AI agent engineering. It covers tool calling, Agent Skills, MCP, context management, orchestration, and evaluation. Basic Python and machine-learning knowledge are recommended.</p>
+          <p class="plan-summary">31 days · <span id="module-total">7</span> modules · <span id="hours-total">76</span> hours (estimated)</p>
+          <p>Read only the indicated sections of each resource. Complete the practice exercise and check off a topic once you can explain or implement it independently. Plan for around 2–3 hours a day.</p>
 
-    <div class="content-shell">
-      <section id="overview" class="hero section-anchor">
-        <div class="hero-copy">
-          <div class="eyebrow hero-eyebrow"><span></span> THE DECEMBER 2026 ROADMAP</div>
-          <h1>Build agents<br>that <em>actually work.</em></h1>
-          <p class="hero-description">A deliberate learning path from native tool calling to skill-based, stateful, measurable AI systems. No obsolete APIs. No framework collection. No reading for its own sake.</p>
-          <div class="hero-actions">
-            <button type="button" id="start-button" class="button primary" data-action="resume">Start the roadmap</button>
-            <a class="button secondary" href="#skill-primer">Understand Agent Skills</a>
-          </div>
-          <p class="hero-note">For learners who already have basic Python and machine-learning knowledge.</p>
-        </div>
-        <div class="system-visual" aria-label="Five layers of an AI agent system">
-          <div class="visual-top"><span>THE AGENT SYSTEM</span><span>2026.12</span></div>
-          <div class="stack-card model"><span class="stack-icon" aria-hidden="true">◈</span><div><strong>Model</strong><small>Reasoning & decisions</small></div><span class="stack-mark">01</span></div>
-          <div class="stack-card skill"><span class="stack-icon" aria-hidden="true">✳</span><div><strong>Skills</strong><small>Procedures & expertise</small></div><span class="stack-pill">KEY SHIFT</span></div>
-          <div class="stack-card"><span class="stack-icon" aria-hidden="true">⎔</span><div><strong>Tools + MCP</strong><small>Data & real capabilities</small></div><span class="stack-mark">03</span></div>
-          <div class="stack-card"><span class="stack-icon" aria-hidden="true">▦</span><div><strong>Harness</strong><small>State, recovery & control</small></div><span class="stack-mark">04</span></div>
-          <div class="stack-card"><span class="stack-icon" aria-hidden="true">✓</span><div><strong>Evaluation</strong><small>Evidence of reliability</small></div><span class="stack-mark">05</span></div>
-          <div class="visual-footer"><span class="signal-line"></span> One system, many capabilities</div>
-        </div>
-      </section>
-
-      <section class="overview-grid" aria-label="Plan at a glance">
-        <div class="stats-card">
-          <div class="stat"><strong>31</strong><span>days in December</span></div>
-          <div class="stat"><strong id="module-total">7</strong><span>core modules</span></div>
-          <div class="stat"><strong id="hours-total">76<span>h</span></strong><span>estimated effort</span></div>
-        </div>
-        <div class="progress-card">
-          <div class="progress-card-top"><div><span class="mini-label">YOUR PROGRESS</span><strong id="main-completed">0 of 34 checkpoints</strong></div><span id="main-percent" class="large-percent">0%</span></div>
-          <div class="progress-track" role="progressbar" aria-label="Roadmap completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="main-bar" class="progress-fill"></div></div>
-          <div class="progress-card-bottom"><span id="next-focus">Next: Foundations & tool calling</span><button id="reset-progress" type="button" class="text-button">Reset</button></div>
-        </div>
-      </section>
-
-      <div class="reading-rule">
-        <div class="rule-icon" aria-hidden="true">⌁</div>
-        <div><strong>How to use this guide</strong><p>Open only the indicated sections, then build the module’s testable exercise. Study roughly 2–3 hours a day; spend most of that time coding and checking results. Checkpoints stay in this browser.</p></div>
-      </div>
-
-      <section class="section section-anchor" id="curriculum">
-        <div class="section-head">
-          <div><div class="eyebrow">THE CURRICULUM</div><h2>Learn in this order.</h2><p>Exactly what to know, the selected reading, and a concrete finish line for every module.</p></div>
-          <div class="section-label">DEC 01 – 31</div>
-        </div>
-        <div class="filter-bar">
-          <label class="search-field" for="module-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="module-search" type="search" aria-label="Search topics and resources" placeholder="Find a topic or resource…" autocomplete="off"><span class="search-key" aria-hidden="true">/</span></label>
-          <div class="filter-tabs" role="group" aria-label="Filter modules">
-            <button class="filter-tab selected" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter-tab" type="button" data-filter="todo" aria-pressed="false">To do</button>
-            <button class="filter-tab" type="button" data-filter="done" aria-pressed="false">Done</button>
-          </div>
-          <button type="button" class="expand-button" id="expand-modules" aria-label="Expand all visible modules">Expand all</button>
-        </div>
-        <p id="filter-status" class="sr-only" aria-live="polite"></p>
-        <div id="module-list" class="module-list"></div>
-        <div id="empty-state" class="empty-state" hidden><strong>No matching modules</strong><p>Try a broader search or select All.</p><button class="button outline" type="button" id="clear-filters">Clear filters</button></div>
-        <noscript><div class="reading-rule"><p>Enable JavaScript to use the interactive curriculum. The seven modules cover tool calling, skills, MCP, context, harnesses, evaluation, and the capstone. <a href="https://github.com/chaudharysk/ai-agents-roadmap">Read the source curriculum on GitHub</a>.</p></div></noscript>
-      </section>
-
-      <section class="section section-anchor" id="skill-primer">
-        <div class="section-head"><div><div class="eyebrow">THE MOST IMPORTANT SHIFT</div><h2>Agents + skills, not agents vs skills.</h2><p>A skill is packaged procedural knowledge. The model still reasons and the runtime still enforces what it may do.</p></div><span class="section-label accent">SKILL ENGINEERING</span></div>
-        <div class="primer-grid">
-          <div class="primer-card">
-            <h3>Load what matters, when it matters.</h3>
-            <p class="muted">The open standard uses a lightweight discovery process to avoid overwhelming the model with every procedure.</p>
-            <div class="disclosure-steps">
-              <div class="disclosure-step"><span class="step-index">1</span><div><strong>Discover</strong><p>See each skill's name and a short, task-specific description.</p></div><span class="inline-tag">metadata</span></div>
-              <div class="disclosure-step"><span class="step-index">2</span><div><strong>Activate</strong><p>Open the matching <code>SKILL.md</code> when the task needs that expertise.</p></div><span class="inline-tag">instructions</span></div>
-              <div class="disclosure-step"><span class="step-index">3</span><div><strong>Use resources</strong><p>Read a reference or use an approved calculation only if required.</p></div><span class="inline-tag">on demand</span></div>
+          <div class="progress-panel">
+            <div class="progress-heading"><strong>Study progress</strong><span id="main-percent">0%</span></div>
+            <p id="main-completed">0 of 34 checkpoints</p>
+            <div class="progress-track" role="progressbar" aria-label="Roadmap completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="main-bar" class="progress-fill"></div></div>
+            <div class="progress-actions">
+              <span id="next-focus">Next: Foundations and tool calling</span>
+              <div class="progress-buttons">
+                <button type="button" id="start-button" class="button primary">Start studying</button>
+                <button id="reset-progress" type="button" class="text-button">Reset</button>
+              </div>
             </div>
-            <a class="inline-link" href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Open Agent Skills specification</a>
+            <p class="small-note">Progress is saved in this browser.</p>
           </div>
+        </section>
+
+        <section class="section section-anchor" id="curriculum">
+          <h2>Study plan</h2>
+          <p>Each module contains the required topics, selected reading sections, and a practice exercise.</p>
+          <div class="filter-bar">
+            <div class="filter-tabs" role="group" aria-label="Filter modules">
+              <button class="filter-tab selected" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-tab" type="button" data-filter="todo" aria-pressed="false">To do</button>
+              <button class="filter-tab" type="button" data-filter="done" aria-pressed="false">Done</button>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="text-button" id="focus-search">Search</button>
+              <button type="button" class="text-button" id="expand-modules" aria-label="Expand all visible modules">Expand all</button>
+            </div>
+          </div>
+          <p id="filter-status" class="filter-status" aria-live="polite"></p>
+          <div id="module-list" class="module-list"></div>
+          <div id="empty-state" class="empty-state" hidden><p><strong>No matching modules.</strong> Try a broader search or select All.</p><button class="button" type="button" id="clear-filters">Clear filters</button></div>
+          <noscript><p>Enable JavaScript to use the interactive study plan. <a href="https://github.com/chaudharysk/ai-agents-roadmap">Read the source curriculum on GitHub.</a></p></noscript>
+        </section>
+
+        <section class="section section-anchor" id="skill-primer">
+          <h2>Agent Skills</h2>
+          <p>A skill is a reusable set of instructions and supporting files that teaches an agent how to complete a specific task. The model does not need to be retrained. A skill can describe a procedure, include scripts, and provide reference material.</p>
+          <h3>How skills are loaded</h3>
+          <ol>
+            <li><strong>Discovery:</strong> the agent sees the names and descriptions of available skills.</li>
+            <li><strong>Activation:</strong> the agent loads the relevant <code>SKILL.md</code> instructions.</li>
+            <li><strong>Resources:</strong> it reads supporting references or uses approved tools when needed.</li>
+          </ol>
+          <p>This is called progressive disclosure. See the <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills specification</a>.</p>
+          <h3>Example: SKILL.md</h3>
           <div class="code-card">
-            <div class="code-toolbar"><div><span class="file-icon" aria-hidden="true">▧</span><strong>dataset-profile/SKILL.md</strong></div><button class="copy-button" id="copy-skill" type="button">Copy</button></div>
+            <div class="code-toolbar"><code>dataset-profile/SKILL.md</code><button class="copy-button" id="copy-skill" type="button">Copy</button></div>
             <pre><code id="skill-example">---
 name: dataset-profile
 description: Produce a reproducible quality report
@@ -152,46 +135,86 @@ description: Produce a reproducible quality report
 - Check all totals against the source data.
 - Do not modify the original file.
 - Flag unavailable information; never guess.</code></pre>
-            <div class="code-footer">A skill teaches the procedure; it does not grant tool permissions.</div>
             <span id="copy-status" class="sr-only" aria-live="polite"></span>
           </div>
-        </div>
-        <div class="definition-grid">
-          <div class="definition"><span class="definition-term">TOOL</span><h4>What can it do?</h4><p>A callable function, such as calculating a dataset's missing-value counts.</p></div>
-          <div class="definition"><span class="definition-term">MCP</span><h4>How is it connected?</h4><p>A protocol for offering tools and data to compatible agent applications.</p></div>
-          <div class="definition highlight"><span class="definition-term">SKILL</span><h4>How should it work?</h4><p>A reusable, domain-specific method that tells an agent when and how to use capabilities.</p></div>
-        </div>
-      </section>
-
-      <section class="section section-anchor" id="portfolio">
-        <div class="section-head"><div><div class="eyebrow">THE FINISH LINE</div><h2>One portfolio project worth showing.</h2><p>Build the same system throughout December, increasing its capability every week.</p></div><span class="section-label">CAPSTONE</span></div>
-        <div class="project-panel">
-          <div class="project-intro"><div class="project-title-row"><div class="project-icon" aria-hidden="true">▦</div><div><span class="mini-label">RECOMMENDED BUILD</span><h3>Skill-Based Research & Data Analyst</h3></div></div><p>Given an approved public document collection and a dataset, the agent selects a method, retrieves evidence, performs reproducible analysis, and writes a cited report. The user remains in control of any external action.</p></div>
-          <div class="project-pipeline" aria-label="Capstone workflow">
-            <div><span>INPUT</span><strong>Question + data</strong><small>Public sample files</small></div>
-            <div><span>ROUTE</span><strong>Choose skill</strong><small>Targeted procedure</small></div>
-            <div><span>ACT</span><strong>Retrieve & compute</strong><small>Read-only tools</small></div>
-            <div><span>CHECK</span><strong>Verify & report</strong><small>Sources + tests</small></div>
+          <p class="small-note">A skill provides instructions. It does not grant access to tools or data.</p>
+          <h3>Skills, tools and MCP</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Concept</th><th>Purpose</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>Tool</td><td>Performs a specific action.</td><td>Calculate missing-value counts.</td></tr>
+                <tr><td>MCP</td><td>Connects an agent to tools and data.</td><td>Expose a read-only dataset tool.</td></tr>
+                <tr><td>Skill</td><td>Describes how to carry out a task.</td><td>Prepare a dataset quality report.</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="project-details">
-            <div><h4>Required deliverables</h4><ul class="plain-checklist"><li>A small skill library and a single read-only MCP server</li><li>A stateful agent workflow with a tested restart</li><li>Reports with source IDs, calculations and limitations</li><li>A GitHub README, reproducible test fixtures and a short demo</li></ul></div>
-            <div><h4>Scientific evaluation</h4><div class="experiment-list"><div><b>A</b> Model alone</div><div><b>B</b> Model + tools</div><div><b>C</b> Model + tools + retrieval</div><div class="experiment-focus"><b>D</b> Model + tools + retrieval + skills</div></div><p class="project-small">Use the same held-out tasks, model and budget where possible. Compare success rate, skill selection, citations, latency, cost per success and failure types. Report uncertainty across runs.</p></div>
+        </section>
+
+        <section class="section section-anchor" id="portfolio">
+          <h2>Capstone project</h2>
+          <h3>Skill-based research and data analyst</h3>
+          <p>Build an agent that uses public documents and datasets to retrieve evidence, perform statistical analysis, and produce a cited report.</p>
+          <h3>Workflow</h3>
+          <ol>
+            <li>Accept a question and approved public sample files.</li>
+            <li>Select a relevant skill.</li>
+            <li>Retrieve evidence and perform numerical computations using read-only tools.</li>
+            <li>Verify the output and prepare a report with sources and limitations.</li>
+          </ol>
+          <h3>Deliverables</h3>
+          <ul>
+            <li>A small skill library and one read-only MCP server.</li>
+            <li>A stateful agent workflow with a tested restart.</li>
+            <li>Reports with source IDs, calculations, and limitations.</li>
+            <li>A GitHub README, reproducible tests, and a short demo.</li>
+          </ul>
+          <h3>Evaluation</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Experiment</th><th>Configuration</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td>Model alone</td></tr>
+                <tr><td>B</td><td>Model + tools</td></tr>
+                <tr><td>C</td><td>Model + tools + retrieval</td></tr>
+                <tr><td>D</td><td>Model + tools + retrieval + skills</td></tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-      </section>
+          <p>Use the same held-out tasks, model, and budget where possible. Compare task success, skill selection, citation correctness, latency, cost per successful task, and failure types. Repeat trials and report uncertainty.</p>
+        </section>
 
-      <section class="section section-anchor" id="focus">
-        <div class="section-head"><div><div class="eyebrow warning-ink">PROTECT YOUR TIME</div><h2>What not to study right now.</h2><p>Some material is obsolete. Some is good technology, but premature for this learning goal. Know the difference.</p></div><span class="section-label">FOCUS CUTS</span></div>
-        <div class="cuts-list" id="cuts-list"></div>
-      </section>
+        <section class="section section-anchor" id="focus">
+          <h2>Topics to skip</h2>
+          <p>These technologies are retired, scheduled for retirement, or not required for the core study plan.</p>
+          <div class="cuts-list" id="cuts-list"></div>
+        </section>
 
-      <section class="section section-anchor" id="signals">
-        <div class="section-head"><div><div class="eyebrow">WHY THIS SYLLABUS</div><h2>2026 evidence, not hype.</h2><p>Four developments that justify the curriculum. These are research and platform signals, not a claim that one framework wins.</p></div><span class="section-label">REVIEWED NOV 28</span></div>
-        <div class="signals-grid" id="signals-grid"></div>
-        <div class="reading-rule next-month"><div class="rule-icon" aria-hidden="true">◎</div><div><strong>After December</strong><p>Deepen production engineering through real projects. Explore advanced interoperability, local model hosting, or agentic reinforcement learning only when your measured baseline shows a reason. A month builds a foundation; expertise comes from repeated building, diagnosing and testing.</p></div></div>
-      </section>
+        <section class="section section-anchor" id="signals">
+          <h2>2026 research and updates</h2>
+          <p>Selected research and product updates relevant to this study plan.</p>
+          <div class="research-list" id="signals-grid"></div>
+          <h3>After December</h3>
+          <p>Continue with practical projects, production deployment, and evaluation. Study advanced interoperability, local model hosting, or agentic reinforcement learning when needed for your work.</p>
+        </section>
 
-      <footer class="footer"><div><strong>Agent Fieldguide</strong><p>Curated editorial roadmap · Reviewed 28 November 2026</p></div><a href="https://github.com/chaudharysk/ai-agents-roadmap" target="_blank" rel="noopener noreferrer">Source &amp; updates on GitHub</a></footer>
+        <footer class="footer">
+          <span>AI Agents Roadmap · Reviewed 28 November 2026</span>
+          <a href="https://github.com/chaudharysk/ai-agents-roadmap" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </footer>
+      </div>
+
+      <aside class="page-outline" aria-label="On this page">
+        <nav class="page-toc">
+          <div class="toc-title">On this page</div>
+          <a class="active" href="#overview">Overview</a>
+          <a href="#curriculum">Study plan</a>
+          <a href="#skill-primer">Agent Skills</a>
+          <a href="#portfolio">Capstone project</a>
+          <a href="#focus">Topics to skip</a>
+          <a href="#signals">2026 research and updates</a>
+        </nav>
+      </aside>
     </div>
   </main>
 </body>
